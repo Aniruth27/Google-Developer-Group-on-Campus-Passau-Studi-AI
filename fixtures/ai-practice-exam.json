@@ -1,0 +1,26 @@
+{
+  "synthetic": true,
+  "kind": "ai-practice-exam",
+  "origin": "ai-generated",
+  "slug": "example-practice",
+  "title": "Example practice set",
+  "faculty": "Example Faculty",
+  "department": "Example Department",
+  "courseCode": "EX-101",
+  "term": "2026-SS",
+  "revision": 2,
+  "approval": {
+    "role": "academic-reviewer",
+    "revision": 2
+  },
+  "groundedInTerms": [
+    "2025-SS",
+    "2025-WS"
+  ],
+  "modelDisclosure": "Synthetic model placeholder. No provider used.",
+  "humanReviewed": true,
+  "disclosure": {
+    "en": "AI-generated practice exam",
+    "de": "KI-generierte Übungsklausur"
+  }
+}

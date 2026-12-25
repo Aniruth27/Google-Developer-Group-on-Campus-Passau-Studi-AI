@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "kind": "recalled-question",
+  "origin": "student-recalled",
+  "slug": "example-recollection",
+  "title": "Example recollection",
+  "faculty": "Example Faculty",
+  "department": "Example Department",
+  "courseCode": "EX-101",
+  "term": "2025-WS",
+  "revision": 2,
+  "approval": {
+    "role": "moderator",
+    "revision": 2
+  },
+  "anonymousPublic": true
+}

@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "kind": "past-exam",
+  "origin": "archive-metadata",
+  "slug": "example-archive",
+  "title": "Example archive entry",
+  "faculty": "Example Faculty",
+  "department": "Example Department",
+  "courseCode": "EX-101",
+  "term": "2025-WS",
+  "revision": 2,
+  "approval": {
+    "role": "moderator",
+    "revision": 2
+  },
+  "rightsCleared": true,
+  "sourceUrl": "https://archive.example.invalid/offerings/sample"
+}
