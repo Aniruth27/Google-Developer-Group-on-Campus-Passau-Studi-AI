@@ -25,18 +25,18 @@ This use case defines account registration, university email verification, login
 - AI practice exam generation jobs (covered by [01-ai-practice-exam-generator](../../ai-exam-generation/01-ai-practice-exam-generator/description.md)).
 - University SSO integration (Microsoft Entra ID / Azure AD or Shibboleth — recorded as an open decision below).
 
-## Proposed tech stack (for review)
+## Tech stack (decided)
 
-Not yet finalized until approved in this specification PR:
+This use case follows the project [tech stack rule](../../../rules/12-tech-stack.md):
 
 - **Frontend:** Next.js 15 (App Router), React 19, TypeScript, Custom CSS + `styled-components`, `lucide-react` (icons), `recharts` (charts/analytics), `jspdf` (PDF generation for approved exports such as study/practice sheets).
-- **Backend:** Next.js 15 API Routes, Server Actions & Middleware (Node.js runtime).
-- **Auth & database:** Supabase (Supabase Auth for university email/password, verification, and password reset; PostgreSQL with Row Level Security for strict table isolation).
-- **Note for team review:** The chapter website reference snapshot (`docs/reference/website-aidd/`) uses Next.js 16+ and Tailwind CSS v4—confirm whether Studi AI intentionally standardizes on Next.js 15 + `styled-components` instead. Also confirm the EU hosting region (GDPR), validation library (e.g. `zod`), i18n library (`next-intl` or typed EN/DE dictionary), transactional email (Supabase SMTP / Resend), rate limiting, testing stack (Vitest + Playwright), and future LLM provider.
+- **Backend:** Next.js 15 API Routes (Route Handlers), Server Actions & Middleware (Node.js runtime).
+- **Auth & database:** Supabase. Supabase Auth handles university email/password, verification, and password reset, with cookies managed by `@supabase/ssr`. PostgreSQL uses Row Level Security on every table for strict isolation.
+- **Deliberate deviation from the website reference:** The chapter website snapshot (`docs/reference/website-aidd/`) uses Next.js 16+ and Tailwind CSS v4. Studi AI intentionally standardizes on Next.js 15 + `styled-components` as decided by the chapter leads.
 
 ## Open decisions (confirm before implementation)
 
-1. Approve or revise the proposed tech stack above (including EU hosting region, validation, i18n, email/SMTP provider, rate limiting, and testing tools).
+1. Remaining infrastructure choices not fixed by the tech stack: Supabase EU region/project ownership, validation library (proposed `zod`), i18n approach (proposed typed EN/DE dictionaries), Supabase Auth SMTP provider, rate-limit store, and testing tools (proposed Vitest + Playwright).
 2. Exact allowlist of accepted university email domains (for example `@uni-passau.de` and `@ads.uni-passau.de`) and whether alumni or guest accounts are excluded.
 3. Whether university email/password auth stays permanent or transitions to official university SSO later (investigate Microsoft Entra ID / Azure AD and Shibboleth options with the university).
 4. Whether matriculation numbers are explicitly excluded (recommended default: do not collect).

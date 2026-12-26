@@ -13,3 +13,4 @@ These are the active project rules. See the [website reference](../reference/REA
 - [Data architecture, revisions, and public reads](09-data-architecture-and-public-reads.md)
 - [AI provider and prompt safety](10-ai-provider-and-prompt-safety.md)
 - [Faculty, department, and course taxonomy](11-faculty-and-course-taxonomy.md)
+- [Tech stack](12-tech-stack.md)

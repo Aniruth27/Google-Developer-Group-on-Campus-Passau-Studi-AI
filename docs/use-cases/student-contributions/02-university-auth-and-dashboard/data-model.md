@@ -2,6 +2,8 @@
 
 All authentication and account tables live strictly in **private operational storage**, separate from `past-exam`, `recalled-question`, and `ai-practice-exam` public projection tables.
 
+**Supabase mapping:** `users`, `sessions`, and `auth_tokens` below describe the required properties. Supabase Auth provides them as `auth.users` (bcrypt password hash, `email_confirmed_at`), `auth.sessions`/refresh tokens, and its single-use email OTP tokens. Studi AI adds `public.profiles` (`id` → `auth.users.id`, `role`, `preferred_locale`, `status`, timestamps) and `public.role_audit_log`, both with RLS enabled. No Studi AI table stores passwords or tokens.
+
 - **`users` (private):**
   - `id` — opaque internal UUID/identifier (never exposed publicly)
   - `emailNormalized` — unique lowercase university email (restricted; never returned in public views or logs)

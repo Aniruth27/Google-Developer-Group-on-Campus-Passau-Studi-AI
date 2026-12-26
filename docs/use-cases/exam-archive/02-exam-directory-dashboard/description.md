@@ -27,14 +27,14 @@ This use case builds on [01-faculty-exam-archive](../01-faculty-exam-archive/des
 - University account login and session handling (see [02-university-auth-and-dashboard](../../student-contributions/02-university-auth-and-dashboard/description.md)).
 - AI-assisted exam upload and automated deduplication (planned for Milestone 2).
 
-## Proposed tech stack (for review)
+## Tech stack (decided)
 
-Not yet finalized until approved in this specification PR:
+This use case follows the project [tech stack rule](../../../rules/12-tech-stack.md):
 
 - **Frontend:** Next.js 15 (App Router), React 19, TypeScript, Custom CSS + `styled-components`, `lucide-react` (icons), `recharts` (faculty/term coverage analytics charts), `jspdf` (PDF export only for cleared/approved synthetic practice or summary sheets—never bypassing UrhG restrictions).
-- **Backend:** Next.js 15 API Routes, Server Actions & Middleware (Node.js runtime).
-- **Database & storage:** Supabase PostgreSQL with Row Level Security (RLS) keeping `past-exam`, `recalled-question`, and `ai-practice-exam` strictly separated; optional private Supabase Storage buckets only if file hosting receives separate clearance.
-- **Note for team review:** Confirm Next.js 15 + `styled-components` vs. the chapter website reference snapshot (`docs/reference/website-aidd/`, which uses Next.js 16+ and Tailwind CSS v4), plus EU region/hosting, validation (`zod`), EN/DE i18n, search/indexing, and testing tools (Vitest + Playwright).
+- **Backend:** Next.js 15 API Routes (Route Handlers), Server Actions & Middleware (Node.js runtime).
+- **Database & storage:** Supabase PostgreSQL with Row Level Security (RLS) keeping `past-exam`, `recalled-question`, and `ai-practice-exam` strictly separated. Private Supabase Storage buckets are an option only if file hosting receives separate clearance.
+- **Deliberate deviation from the website reference:** The chapter website snapshot (`docs/reference/website-aidd/`) uses Next.js 16+ and Tailwind CSS v4. Studi AI intentionally standardizes on Next.js 15 + `styled-components`.
 
 ## Open decisions (confirm before implementation)
 
@@ -42,4 +42,4 @@ Not yet finalized until approved in this specification PR:
 2. **File hosting vs. metadata + links:** Milestone 1 defaults to metadata and authorized source links only (per [01-faculty-exam-archive](../01-faculty-exam-archive/description.md) and German copyright law UrhG). Hosting PDF files requires separate legal/university clearance.
 3. **Access scope:** Should the catalog and `past-exam` metadata require login to view inside the dashboard, or remain publicly browsable with login required only for dashboard personalization and submissions?
 4. **Catalog data source:** Authoritative source and sync cadence for University of Passau faculties, departments, and course codes.
-5. **Tech stack:** Approve or revise the proposed stack above (including EU hosting region, search engine, caching layer, and `jspdf` export rules).
+5. **Infrastructure details:** Supabase EU region, search approach (proposed Postgres full-text search before any external engine), caching layer, and the exact `jspdf` export rules.

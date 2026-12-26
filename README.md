@@ -14,6 +14,13 @@ A student-focused exam archive and AI-assisted practice exam platform for the Un
 - [Moderation, AI quality, and privacy runbooks](docs/runbooks/README.md)
 - [Website AI-driven development reference](docs/reference/README.md)
 
+## Tech stack
+
+- **Frontend:** Next.js 15 (App Router), React 19, TypeScript, Custom CSS + `styled-components`, `lucide-react`, `recharts`, `jspdf`
+- **Backend:** Next.js 15 API Routes, Server Actions & Middleware (Node.js), Supabase (Auth + PostgreSQL with Row Level Security)
+
+Details and guardrails are in the [tech stack rule](docs/rules/12-tech-stack.md).
+
 ## Verification
 
 Use Node.js 24 and npm. The starter tooling has no package dependencies.
@@ -27,4 +34,4 @@ npm test
 
 The build writes a preview index of synthetic examples to `dist/demo-preview-index.json`. GitHub CI runs the audit, lint, build, and test checks. Enable the local push guard after cloning with `git config core.hooksPath .githooks`.
 
-The use cases are proposed for review. The product framework, authentication provider, LLM provider, university copyright clearance policy, and hosting are open decisions. This repository starts with specifications, agent skills, synthetic fixtures, and validation tooling.
+The use cases are proposed for review. The tech stack is decided (see above). The LLM provider, transactional email provider, hosting, and university copyright clearance policy are still open decisions. This repository starts with specifications, agent skills, synthetic fixtures, and validation tooling.
