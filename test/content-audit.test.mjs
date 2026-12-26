@@ -70,7 +70,7 @@ test('project skills have frontmatter and content', () => {
 test('local push guard blocks main and accepts scoped branches', () => {
   const hook = fileURLToPath(new URL('../.githooks/pre-push', import.meta.url));
   for (const [remote, expected] of [['refs/heads/main', 1], ['refs/heads/feat/example', 0]]) {
-    const run = spawnSync(hook, { input: `refs/heads/feat/example local ${remote} remote\n`, encoding: 'utf8' });
+    const run = spawnSync('sh', [hook], { input: `refs/heads/feat/example local ${remote} remote\n`, encoding: 'utf8' });
     assert.equal(run.status, expected);
   }
 });

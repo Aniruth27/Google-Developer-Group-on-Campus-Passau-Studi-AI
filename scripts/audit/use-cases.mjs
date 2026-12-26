@@ -28,7 +28,7 @@ export function auditUseCases() {
     problems.push(...checkFiles(folder, ['README']));
     for (const entry of readdirSync(folder, { withFileTypes: true }).filter((item) => item.isDirectory())) {
       const useCase = join(folder, entry.name);
-      if (!useCasePath.test(useCase)) problems.push(`${useCase} needs a numbered kebab-case directory name`);
+      if (!useCasePath.test(useCase.replaceAll('\\', '/'))) problems.push(`${useCase} needs a numbered kebab-case directory name`);
       problems.push(...checkFiles(useCase, required));
     }
   }

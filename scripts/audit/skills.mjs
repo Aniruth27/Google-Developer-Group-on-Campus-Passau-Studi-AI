@@ -14,7 +14,7 @@ export function auditSkills() {
       problems.push(`${skillPath} is missing`);
       continue;
     }
-    const content = readFileSync(skillPath, 'utf8');
+    const content = readFileSync(skillPath, 'utf8').replace(/\r\n/g, '\n');
     const match = content.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
     if (!match) {
       problems.push(`${skillPath} needs YAML frontmatter with name and description`);
